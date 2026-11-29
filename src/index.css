@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+/* Layout: pinned name rows slide behind a chamfered portrait, then a left-anchored editorial flow. */
+@theme static {
+  --color-ink: #060a12;
+  --color-panel: #0b111b;
+  --color-line: #1a2434;
+  --color-line-strong: #2a374c;
+  --color-text: #e7ebf3;
+  --color-mute: #8e99ad;
+  --color-signal: #c6ff3d;
+  --color-ice: #a78bfa;
+  --font-display: "Unbounded", "Prompt", system-ui, sans-serif;
+  --font-body: "Prompt", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* paints the phone status-bar strip so nothing scrolls into view above the nav */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--color-ink);
+  z-index: 60;
+}
+
+#root {
+  overflow-x: clip;
+}
+
+.gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: #0a0a0a;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 15%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 15%, transparent 72%);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-rev {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee-rev {
+  animation: marquee-rev 38s linear infinite;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orbit-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+@keyframes ping-dot {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.ping-dot {
+  animation: ping-dot 1.8s ease-out infinite;
+}
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-rev,
+  .floaty,
+  .ping-dot {
+    animation: none !important;
+  }
+}
+
+/* spotlight: ไฟตามเมาส์บนการ์ด (ใส่คลาส .spot) + แสงตามเคอร์เซอร์ทั้งหน้า */
+.spot { position: relative; }
+.spot::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  opacity: 0; transition: opacity 0.35s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(198, 255, 61, 0.13), transparent 60%);
+}
+.spot:hover::before { opacity: 1; }
+.cursor-glow {
+  position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(520px circle at var(--cx, 50%) var(--cy, 50%), rgba(167, 139, 250, 0.07), transparent 60%);
+}
+@media (hover: hover) { body:hover .cursor-glow { opacity: 1; } }
+@keyframes packet { from { left: 0; } to { left: calc(100% - 8px); } }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor-glow, .packet, .caret { display: none; } }
+@keyframes packet-y { from { top: 0; } to { top: calc(100% - 8px); } }
