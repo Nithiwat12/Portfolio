@@ -1,7 +1,7 @@
 import {
   siReact, siTypescript, siTailwindcss, siNodedotjs, siPostgresql, siDocker,
   siGit, siGithub, siFigma, siJavascript, siHtml5, siCss, siVite, siExpress,
-  siPython, siFastapi,siSocketdotio, siPrisma,
+  siPython, siFastapi,siSocketdotio, siPrisma,siPhp, siBootstrap, siNeon,
 } from 'simple-icons'
 
 /* =====================================================================
@@ -37,6 +37,9 @@ const fastapi = s('FastAPI', siFastapi)
 const socketio = s('Socket.IO', siSocketdotio)
 const prisma = s('Prisma', siPrisma)
 const vite = s('Vite', siVite)
+const php = s('PHP', siPhp)
+const bootstrap = s('Bootstrap', siBootstrap)
+const neon = s('Neon', siNeon)
 
 export const skillGroups = [
   { title: 'Frontend', note: 'หน้าจอที่ใช้งานง่ายและตอบสนองทุกขนาดจอ', items: [react, ts, tailwind, s('JavaScript', siJavascript), s('HTML5', siHtml5), s('CSS', siCss)] },
@@ -88,15 +91,19 @@ export const projects: Project[] = [
   github: 'https://github.com/Nithiwat12/Mytodolist',
   demo: 'https://mytodolist-xztb.vercel.app',
 },
-  // {
-  //   title: 'ชื่อโปรเจกต์ที่ 3',
-  //   year: '2025',
-  //   summary: 'โปรเจกต์จากรายวิชาหรือทีมในมหาวิทยาลัย ทำงานเป็นทีมผ่าน Git และแบ่งงานกันชัดเจน',
-  //   features: ['ทำงานเป็นทีม 4 คน', 'รับผิดชอบทั้ง API และหน้าจอ', 'นำเสนอผลงานหน้าชั้นเรียน'],
-  //   stack: [react, ts, express, postgres],
-  //   github: 'https://github.com/',
-  //   demo: 'https://example.com/',
-  // },
+  {
+  title: 'Soda Hotel',
+  year: '2026',
+  summary: 'เว็บจองห้องพักโรงแรม เลือกห้อง ใส่ตะกร้า และจองได้ พร้อมระบบแอดมินสำหรับจัดการห้อง',
+  features: [
+    'สมัคร/ล็อกอินพร้อม password_hash และป้องกัน CSRF',
+    'จองด้วย Transaction และ row locking กันจองห้องเกินจำนวน',
+    'ตะกร้า ขั้นตอนชำระเงิน และหน้าแอดมินแก้ไขห้อง',
+  ],
+  stack: [php, postgres, neon, bootstrap],
+  github: 'https://github.com/Nithiwat12/Hotel-Booking',
+  demo: 'https://soda-hotel.onrender.com/',
+},
 ]
 
 export const contact = {
